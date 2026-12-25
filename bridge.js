@@ -5,9 +5,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let code=get('bb-code',''),store=get('bb-store',{docs:{},rev:0}),out=get('bb-out',[]),flags=get('bb-flags',{}),subs=[],running=null,again=false,ready=store.rev>0&&!!code,prompt_=null,opened;
 const open=new Promise(r=>opened=r);
-const BB=window.BB={get hevy(){return !!flags.hevy},get owner(){return !!flags.owner},install:()=>installPage(true)};
-// a join link looks like .../#join=the-code
-const j=location.hash.match(/^#join=([\w-]{4,60})$/);if(j){history.replaceState(null,'',location.pathname);if(j[1].toLowerCase()!==code){code=j[1].toLowerCase();ready=false;put('bb-new',code)}else put('bb-new','')}
+const BB=window.BB={get hevy(){return !!flags.hevy},get owner(){return !!flags.owner},get fan(){return get('bb-fan',false)},get cheerLink(){return location.origin+location.pathname+(flags.crew?'#cheer='+flags.crew:'')},install:()=>installPage(true)};
+// a join link looks like .../#join=the-code, and a supporter's link .../#cheer=the-code
+const j0=location.hash.match(/^#(join|cheer)=([\w-]{4,60})$/),j=j0&&[0,j0[2]];if(j){put('bb-fan',j0[1]==='cheer');history.replaceState(null,'',location.pathname);if(j[1].toLowerCase()!==code){code=j[1].toLowerCase();ready=false;put('bb-new',code)}else put('bb-new','')}
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const merge=(a,b)=>{const o={...a};for(const k of Object.keys(b))if(k!=='__proto__')o[k]=obj(b[k])?merge(obj(o[k])?o[k]:{},b[k]):b[k];return o};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -49,10 +49,10 @@ function gate(on,msg){if(!on)return hide();show(`${art()}<h1>Bridal Biceps</h1><
  $('codeform').onsubmit=async e=>{e.preventDefault();e.stopPropagation();const b=e.target.querySelector('button');code=$('codein').value.trim().toLowerCase().replace(/^.*#join=/,'').replace(/\s+/g,'-');if(!code)return;b.disabled=true;b.textContent='Waking the cats...';put('bb-new',code);await sync();if(b.isConnected){b.disabled=false;b.textContent='Come in'}}}
 const STEPS={ios:'<ol><li>Open this page in Safari. If you came from WhatsApp or Messenger, copy the link and paste it into Safari.</li><li>Tap the Share button, the square with an arrow. On some iPhones it is behind the three dots.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</li><li>Open Bridal Biceps from your Home Screen and enter the crew code once.</li></ol>',android:'<ol><li>Open this page in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap <b>Install app</b>, or <b>Add to Home screen</b> and then <b>Install</b>.</li><li>Open Bridal Biceps from your home screen.</li></ol>'};
 function installPage(inside){const shareCode=flags.crew||(inside?'':code),link=location.origin+location.pathname+(flags.crew?'#join='+flags.crew:''),which=ios?['ios','android']:['android','ios'],nm={ios:'iPhone',android:'Android'};
- show(`${art()}<h1>${inside?'Install and invite':'Put it on your phone'}</h1>${standalone?'<p>You already have the app on this phone.</p>':`${prompt_?'<button class="btn" id="g-install">Install the app</button>':''}`}
+ show(`${art()}<h1>${inside?(BB.fan?'Put it on your phone':'Install and invite'):'Put it on your phone'}</h1>${standalone?'<p>You already have the app on this phone.</p>':`${prompt_?'<button class="btn" id="g-install">Install the app</button>':''}`}
  ${which.map((w,i)=>`<details class="card" ${i||standalone||(prompt_&&w==='android')?'':'open'}><summary><h2>${nm[w]}</h2></summary>${STEPS[w]}</details>`).join('')}
  ${shareCode?`<div class="card codebox"><span class="small">Crew code</span><b>${esc(shareCode)}</b><button class="btn2" id="g-copy">Copy code</button></div>`:''}
- ${inside&&flags.crew?'<button class="btn" id="g-share">Invite someone</button><p class="small">Send this only to the crew. Anyone with the link can join.</p>':''}
+ ${inside&&flags.crew&&!BB.fan?'<button class="btn" id="g-share">Invite someone</button><p class="small">Send this only to the crew. Anyone with the link can join.</p>':''}
  <button class="${inside?'btn2':'link'}" id="g-go">${inside?'Back to the app':'Use it in the browser for now'}</button>`);
  $('g-go').onclick=()=>{if(inside)hide();else{sessionStorage.bbskip=1;begin()}};
  if($('g-copy'))$('g-copy').onclick=async e=>{try{await navigator.clipboard.writeText(shareCode);e.target.textContent='Copied'}catch{e.target.textContent='Press and hold the code to copy it'}};
@@ -60,7 +60,7 @@ function installPage(inside){const shareCode=flags.crew||(inside?'':code),link=l
  if($('g-share'))$('g-share').onclick=async e=>{const text='Join our Bridal Biceps crew';try{if(navigator.share)await navigator.share({title:'Bridal Biceps',text,url:link});else{await navigator.clipboard.writeText(link);e.target.textContent='Link copied'}}catch{}};}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;if(page?.isConnected&&$('g-go')&&!$('g-install')&&!standalone)installPage($('g-go').className==='btn2')});
 function begin(){if(ready){hide();opened();fire();sync()}else if(code){show(`${art()}<h1>Bridal Biceps</h1><p>Waking the cats...</p>`);sync()}else gate(true)}
-addEventListener('DOMContentLoaded',()=>{if(!window.BB_API)return show(`${art()}<h1>Bridal Biceps</h1><p>Almost ready. The crew's data still has to be connected.</p>`);if(!standalone&&!ready&&!sessionStorage.bbskip)installPage(false);else begin()});
+addEventListener('DOMContentLoaded',()=>{if(!window.BB_API)return show(`${art()}<h1>Bridal Biceps</h1><p>Almost ready. The crew's data still has to be connected.</p>`);if(!standalone&&!ready&&!sessionStorage.bbskip&&!BB.fan)installPage(false);else begin()});
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});setInterval(()=>{if(!document.hidden&&ready)sync()},30000);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();

@@ -111,3 +111,4 @@ ol{padding-left:22px;margin:6px 0}.sync{display:grid;grid-template-columns:1.7fr
 .h-protein{--hc:#d4195a}.h-water{--hc:#3d9bd9}.h-veg{--hc:#3a9a63}.h-sleep{--hc:#8d5bc4}
 @media(prefers-reduced-motion:reduce){.fill i{transition:none}}
 .home .strip button{flex-basis:50px}.home .strip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.fanh{font-size:28px;margin-top:16px}.mebtn .av{width:34px;height:34px}label[hidden]{display:none}

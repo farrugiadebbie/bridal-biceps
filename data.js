@@ -1,6 +1,6 @@
 // Content that rarely changes. The weekly plan itself lives in the database (collection "plan").
 const WEDDING='2027-11-13';
-const ROLES={bride:'Bride',groom:'Groom',moh:'Maid of honour',maid:'Bridesmaid',cheer:'Bridesmaid',guest:'Bridesmaid',squad:'Cheer squad'};
+const ROLES={bride:'Bride',moh:'Maid of honour',maid:'Bridesmaid',cheer:'Bridesmaid',guest:'Bridesmaid',fan:'Supporter'};
 const LEVELS=[[0,'Kitten'],[10,'Alley cat'],[30,'House panther'],[60,'Bobcat'],[100,'Lynx'],[160,'Puma'],[240,'Lioness']];
 const CLASSES=['Pilates','Yoga','Spin','Barre','Swimming','Dance','Other class'];
 // n name, id Hevy exercise id, g muscle group, p place, r reps ("s" = seconds), t tip
