@@ -31,12 +31,6 @@ const LIB=[
 {n:'Glute Bridge',id:'CDA23948',g:'legs',p:'both',r:'12-15',t:'Pause and squeeze at the top.'}];
 const FOCUS={arms:['bi','tri','sh','tri','bi','back','chest','sh'],armscore:['bi','tri','core','sh','core','tri','bi','back'],full:['legs','back','tri','bi','legs','sh','core','chest']};
 const TITLES={arms:['Nine Lives Arms','Claws Out Arms','Paw Pump'],armscore:['Purr and Plank','Cat Burglar Core','Sleek and Strong'],full:['Full Pounce','Zoomies','Top to Tail']};
-const CHALLENGES=[
-{n:'Plank like a loaf',u:'seconds',h:'Longest single plank this week. Knees down counts.'},
-{n:'Wall press-up week',u:'press-ups',h:'Total for the week, any style: wall, knees or full.'},
-{n:'Bean tin curls',u:'curls',h:'Total curls with whatever is in the cupboard.'},
-{n:'Zoomies',u:'minutes',h:'Total minutes of walking, dancing or running.'},
-{n:'Shoulder tap showdown',u:'taps',h:'Total shoulder taps this week.'}];
 const MEALS=[
 {k:'Breakfast',v:1,n:'Greek yoghurt, berries and oats',g:20,d:'200 g strained yoghurt, a handful of berries, three spoons of oats.'},
 {k:'Breakfast',v:1,n:'Eggs on toast with tomatoes',g:19,d:'Two eggs, one or two slices of wholegrain toast, fresh tomatoes.'},
