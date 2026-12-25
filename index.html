@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bridal Biceps</title>
+<meta name="description" content="A cat-themed training app for a wedding crew.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffcf3f" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4d2160" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bridal Biceps">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="web.css">
+</head><body>
+<header class="top"><b class="brand">Bridal Biceps</b><button id="mebtn" class="mebtn" aria-label="Your cat">Pick your cat</button></header>
+<main id="main">
+  <p id="note" class="note" role="status" hidden></p>
+  <section id="v-home" class="view"></section>
+  <section id="v-plan" class="view" hidden></section>
+  <section id="v-push" class="view" hidden></section>
+  <section id="v-crew" class="view" hidden></section>
+  <section id="v-coach" class="view" hidden>
+    <div class="band sun trainer"><div id="coachcat"></div><div><h1>Hi, I'm Biscuit</h1><p><b id="aikind">Your AI personal trainer</b></p><p id="catline"></p></div></div>
+    <div class="wrap">
+      <h2>Build me a workout</h2>
+      <form id="build" class="card form">
+        <label>Where<select id="b-place"><option value="home">Home</option><option value="gym">Gym</option></select></label>
+        <label>Time<select id="b-mins"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option></select></label>
+        <label>Focus<select id="b-focus"><option value="arms">Arms</option><option value="armscore">Arms and core</option><option value="full">Whole body</option></select></label>
+        <label>Feeling<select id="b-feel"><option value="ok">Good to go</option><option value="fierce">Fierce</option><option value="tired">Tired kitty</option></select></label>
+        <button class="btn">Suggest a routine</button>
+      </form>
+      <div id="built"></div>
+      <h2>Ask Biscuit</h2>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <form id="ask" class="ask"><input id="q" maxlength="500" autocomplete="off" aria-label="Ask Biscuit" placeholder="My arms are sore, what should I do?"><button class="btn">Ask</button></form>
+      <p id="askoff" class="small" hidden></p>
+      <p class="small" id="aidesc">Biscuit is AI and can get things wrong. It is not a doctor. Stop if something hurts sharply, and check with a professional about injuries, pregnancy or health conditions.</p>
+    </div>
+  </section>
+  <section id="v-fuel" class="view" hidden></section>
+</main>
+<nav id="nav" aria-label="Main"></nav>
+<div id="scrim" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div></div>
+<div id="toast" role="status"></div>
+<script src="config.js"></script><script src="bridge.js"></script><script src="data.js"></script><script src="cats.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>
