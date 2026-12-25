@@ -36,7 +36,6 @@ const CHALLENGES=[
 {n:'Wall press-up week',u:'press-ups',h:'Total for the week, any style: wall, knees or full.'},
 {n:'Bean tin curls',u:'curls',h:'Total curls with whatever is in the cupboard.'},
 {n:'Zoomies',u:'minutes',h:'Total minutes of walking, dancing or running.'},
-{n:'Cat stretch club',u:'minutes',h:'Total minutes of stretching, morning or night.'},
 {n:'Shoulder tap showdown',u:'taps',h:'Total shoulder taps this week.'}];
 const MEALS=[
 {k:'Breakfast',v:1,n:'Greek yoghurt, berries and oats',g:20,d:'200 g strained yoghurt, a handful of berries, three spoons of oats.'},
