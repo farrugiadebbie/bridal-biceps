@@ -5,9 +5,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let code=get('bb-code',''),store=get('bb-store',{docs:{},rev:0}),out=get('bb-out',[]),flags=get('bb-flags',{}),subs=[],running=null,again=false,ready=store.rev>0&&!!code,prompt_=null,opened;
 const open=new Promise(r=>opened=r);
-const BB=window.BB={get hevy(){return !!flags.hevy},get owner(){return !!flags.owner},get fan(){return get('bb-fan',false)},get cheerLink(){return location.origin+location.pathname+(flags.crew?'#cheer='+flags.crew:'')},install:()=>installPage(true)};
+const BB=window.BB={get hevy(){return !!flags.hevy},get owner(){return !!flags.owner},get fan(){return get('bb-fan',false)},get cheerLink(){return location.origin+location.pathname+(flags.crew?'#cheer='+flags.crew:'')},install:()=>installPage(true),
+ // swaps this phone from the crew code to the owner code, once the code has been checked
+ async useOwner(c){c=String(c).trim().toLowerCase().replace(/^.*#join=/,'').replace(/\s+/g,'-');const x=await call({fn:'sync',code:c,since:store.rev,ops:[]});if(!x.owner)return false;code=c;put('bb-code',c);put('bb-new','');setFlags(x);sync();return true}};
+function setFlags(r){const was=flags.owner&&flags.hevy;flags={owner:r.owner,hevy:r.hevy,crew:r.crew};put('bb-flags',flags);if(!!was!==!!(flags.owner&&flags.hevy))dispatchEvent(new Event('bb-access'))}
 // a join link looks like .../#join=the-code, and a supporter's link .../#cheer=the-code
-const j0=location.hash.match(/^#(join|cheer)=([\w-]{4,60})$/),j=j0&&[0,j0[2]];if(j){put('bb-fan',j0[1]==='cheer');history.replaceState(null,'',location.pathname);if(j[1].toLowerCase()!==code){code=j[1].toLowerCase();ready=false;put('bb-new',code)}else put('bb-new','')}
+const j0=location.hash.match(/^#(join|cheer)=([\w-]{4,60})$/),j=j0&&[0,j0[2]];if(j){history.replaceState(null,'',location.pathname);const mineToo=flags.owner&&code&&flags.crew?.toLowerCase()===j[1].toLowerCase();if(!mineToo)put('bb-fan',j0[1]==='cheer');if(mineToo)put('bb-new','');else if(j[1].toLowerCase()!==code){code=j[1].toLowerCase();ready=false;put('bb-new',code)}else put('bb-new','')}
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const merge=(a,b)=>{const o={...a};for(const k of Object.keys(b))if(k!=='__proto__')o[k]=obj(b[k])?merge(obj(o[k])?o[k]:{},b[k]):b[k];return o};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -17,8 +20,8 @@ async function call(body){let r;const c=new AbortController(),t=setTimeout(()=>c
 function status(t){let e=$('sync');if(!e){e=document.createElement('p');e.id='sync';e.setAttribute('role','status');$('nav').before(e)}e.textContent=t;e.hidden=!t}
 function sync(){if(!code||!window.BB_API)return Promise.resolve();if(running){again=true;return running}
  running=(async()=>{const sent=out.slice(0,50);try{const r=await call({fn:'sync',since:ready?store.rev:0,ops:sent});
-   if(r.full)store.docs={};for(const[p,d]of r.docs)if(d)store.docs[p]=d;else delete store.docs[p];store.rev=Math.max(1,r.rev);out=out.slice(sent.length);flags={owner:r.owner,hevy:r.hevy,crew:r.crew};
-   put('bb-store',store);put('bb-out',out);put('bb-flags',flags);put('bb-code',code);put('bb-new','');const first=!ready;ready=true;status('');if(first){gate(false);opened()}if(first||r.docs.length||r.full||sent.length)fire();if(r.rejected)status('One change could not be saved.');if(out.length)again=true;return true}
+   if(r.full)store.docs={};for(const[p,d]of r.docs)if(d)store.docs[p]=d;else delete store.docs[p];store.rev=Math.max(1,r.rev);out=out.slice(sent.length);setFlags(r);
+   put('bb-store',store);put('bb-out',out);put('bb-code',code);put('bb-new','');const first=!ready;ready=true;status('');if(first){gate(false);opened()}if(first||r.docs.length||r.full||sent.length)fire();if(r.rejected)status('One change could not be saved.');if(out.length)again=true;return true}
   catch(e){if(e.code==='code'){ready=false;if(!get('bb-code',''))code='';else if(get('bb-new',''))code='';else{put('bb-code','');code=''}gate(true,'That code did not work. Check it and try again.')}else if(ready)status(out.length?'Offline. Your changes are safe on this phone and will send later.':'');else gate(true,'No connection. Check your signal and try again.');return false}
   finally{running=null;if(again){again=false;setTimeout(sync,50)}}})();return running}
 function write(op,path,data){out.push(data?{op,path,data:clone(data)}:{op,path});put('bb-out',out);fire();sync();return Promise.resolve()}
@@ -62,5 +65,9 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;if(page?
 function begin(){if(ready){hide();opened();fire();sync()}else if(code){show(`${art()}<h1>Bridal Biceps</h1><p>Waking the cats...</p>`);sync()}else gate(true)}
 addEventListener('DOMContentLoaded',()=>{if(!window.BB_API)return show(`${art()}<h1>Bridal Biceps</h1><p>Almost ready. The crew's data still has to be connected.</p>`);if(!standalone&&!ready&&!sessionStorage.bbskip&&!BB.fan)installPage(false);else begin()});
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});setInterval(()=>{if(!document.hidden&&ready)sync()},30000);
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// an installed app can stay open for days, so look for a new version whenever it comes back, and load it when nothing is being filled in
+if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller,fresh=false,reg;const swap=()=>{if(fresh&&!document.hidden&&$('scrim').hidden&&!page?.isConnected&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)){fresh=false;location.reload()}};
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(x=>reg=x).catch(()=>{}));
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}had=true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){swap();reg?.update().catch(()=>{})}});setInterval(swap,15000)}
 })();
