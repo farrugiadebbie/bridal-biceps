@@ -185,3 +185,12 @@ ol{padding-left:22px;margin:6px 0}.sync{display:grid;grid-template-columns:1.7fr
 @media(max-height:738px){.hero .bunt{max-height:80px}:is(.hero,.hcat)>svg{max-height:92px}.aisle{max-height:36px}.wbh{font-size:13px;margin:4px 0 2px}.wb .medal{width:44px;height:44px}.wb button{font-size:11.5px;gap:1px}}
 @media(max-height:615px){.hero .bunt{max-height:62px}:is(.hero,.hcat)>svg{max-height:74px}}
 @media(max-height:850px){.home{padding-bottom:2px}.home .tiles{margin:5px 0 4px}}
+/* the big Home cat: scene, stages and reactions */
+.sc{grid-template-columns:1fr 1fr;overflow:hidden;color:#2e3a32;isolation:isolate}.sc0,.sc4{color:#fbf1ea}.hero .scene{position:absolute;inset:0;width:100%;height:100%;max-height:none!important;z-index:-1}
+.sc h1{grid-column:1}.sc .hcat{position:absolute;right:4px;top:4px;bottom:0;width:50%;height:auto}.hero.sc .hcat>svg{width:100%;height:100%;max-height:none}.sc0 .bunt>path,.sc4 .bunt>path{stroke:#fbf1ea}
+.sc .cbub{color:#2e3a32;background:#fff;right:auto;left:10px;top:26%;width:46%;border-radius:16px 16px 4px 16px;z-index:2}
+.breathe{animation:breathe 3s infinite ease-in-out;transform-origin:160px 250px}@keyframes breathe{50%{transform:scaleY(1.05)}}.zz{animation:zz 3s infinite}@keyframes zz{50%{transform:translateY(-8px);opacity:.5}}
+.tw{animation:zz2 1.6s infinite}@keyframes zz2{50%{opacity:.3}}.cf{animation:zz2 2.2s infinite}
+.r-lift{animation:rlift .66s 3 ease-in-out}@keyframes rlift{50%{transform:translateY(46px)}}.r-cheer{animation:rcheer 1.2s infinite ease-in-out}@keyframes rcheer{50%{transform:translateY(7px)}}.r-pu{transform-origin:290px 274px;animation:rpu .66s 3 ease-in-out}@keyframes rpu{50%{transform:rotate(-11deg)}}.r-eat{animation:reat .4s 5 ease-in-out}@keyframes reat{50%{transform:translateY(26px)}}
+.plus1{position:fixed;left:50%;top:17%;z-index:60;font:800 32px/1 "Baloo 2",sans-serif;color:#fff;background:#4f6b57;border:4px solid #fff;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;pointer-events:none;margin:-33px;animation:plus1 1.25s forwards ease-out}@keyframes plus1{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.1);opacity:1}60%{transform:none;opacity:1}100%{transform:translateY(-40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sc *,.plus1{animation:none!important}}
