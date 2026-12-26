@@ -166,7 +166,7 @@ ol{padding-left:22px;margin:6px 0}.sync{display:grid;grid-template-columns:1.7fr
 
 /* latest badges on Home, and the Fuel cats */
 
-.fcr{display:grid;grid-template-columns:repeat(6,1fr) 1.6fr;align-items:end;gap:2px}.fcr button{background:none;border:0;border-radius:12px;padding:3px 0;color:inherit;font:inherit;cursor:pointer;display:grid;justify-items:center;min-height:56px;align-content:end}.fcr svg{width:100%;display:block;overflow:visible}.fcr [aria-pressed=true]{background:var(--bg)}.fcr .small{font-size:12px;font-weight:700}.fsay{text-align:center;margin:4px 0 0;font-size:14px;min-height:21px}.tight .fcats{padding:8px 6px}
+.fcr{display:flex;align-items:end;gap:2px}.fcr button{flex:1 1 0;min-width:0;background:none;border:0;border-radius:12px;padding:3px 0;color:inherit;font:inherit;cursor:pointer;display:grid;justify-items:center;min-height:56px;align-content:end}.fcr .now{flex-grow:1.6}.fcr button:disabled{opacity:.45;cursor:default}.fcr svg{width:100%;display:block;overflow:visible}.fcr [aria-pressed=true]{background:var(--bg)}.fcr .small{font-size:12px;font-weight:700}.fsay{text-align:center;margin:4px 0 0;font-size:14px;min-height:21px}.tight .fcats{padding:8px 6px}
 .fcr [class*=nom-] .beans{animation:munch .45s 3}.fcr .nom-sleep .beans{animation:doze 1.8s 1}@keyframes munch{50%{transform:scale(1.07,.9)}}@keyframes doze{50%{transform:rotate(-10deg)}}
 .nom-protein .fi-protein,.nom-water .fi-water,.nom-veg .fi-veg,.nom-sleep .fi-sleep{animation:popi .5s 2}@keyframes popi{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.fcr *{animation:none!important}}
